@@ -1,0 +1,30 @@
+<%-- 订单列表公共片段：根据 isSeller 标志位区分渲染买家/卖家信息与对应流转按钮 --%>
+<c:choose>
+    <c:when test="${empty orderList}"><div class="empty-inline"><h3>${emptyOrdersTitle}</h3><p>${emptyOrdersMessage}</p></div></c:when>
+    <c:otherwise>
+        <div class="order-list">
+            <c:forEach items="${orderList}" var="order">
+                <article class="order-row">
+                    <div class="order-summary">
+                        <div class="order-meta"><span>订单 <c:out value="${order.id}"/></span><span><fmt:formatDate value="${order.createdAt}" pattern="yyyy-MM-dd HH:mm" timeZone="Asia/Shanghai"/></span></div>
+                        <h3><c:out value="${order.itemTitle}"/></h3>
+                        <p><c:out value="${isSeller ? '买家' : '卖家'}"/> <c:out value="${isSeller ? order.buyerName : order.sellerName}"/></p>
+                    </div>
+                    <div class="order-state">
+                        <span class="pill pill-${fn:toLowerCase(order.status)}">${orderStatuses[order.status]}</span>
+                        <strong>¥ <fmt:formatNumber value="${order.price}" minFractionDigits="0" maxFractionDigits="2"/></strong>
+                    </div>
+                    <c:if test="${order.status == 'PENDING' or order.status == 'ACCEPTED'}">
+                        <form class="row-actions order-actions" method="post" action="${context}/orders">
+                            <%@ include file="csrf.jspf" %>
+                            <input type="hidden" name="id" value="${order.id}">
+                            <c:if test="${isSeller and order.status == 'PENDING'}"><button class="button button-primary button-small" name="action" value="accept" type="submit">接受订单</button></c:if>
+                            <c:if test="${not isSeller and order.status == 'ACCEPTED'}"><button class="button button-primary button-small" name="action" value="complete" type="submit" data-confirm="已经收到商品并完成面交？">确认成交</button></c:if>
+                            <button class="button button-secondary button-small" name="action" value="cancel" type="submit" data-confirm="取消这笔订单？">取消订单</button>
+                        </form>
+                    </c:if>
+                </article>
+            </c:forEach>
+        </div>
+    </c:otherwise>
+</c:choose>

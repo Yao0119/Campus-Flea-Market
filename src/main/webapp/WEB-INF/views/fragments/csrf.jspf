@@ -1,0 +1,2 @@
+<%-- POST 表单防跨站请求伪造（CSRF）隐藏令牌 --%>
+<input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">

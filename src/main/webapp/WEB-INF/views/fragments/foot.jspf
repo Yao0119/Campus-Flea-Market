@@ -1,0 +1,10 @@
+<%-- 公共页脚：闭合主内容容器并展示站点底部信息 --%>
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <span>环校集</span>
+        <span>校园二手交易平台</span>
+    </div>
+</footer>
+</body>
+</html>

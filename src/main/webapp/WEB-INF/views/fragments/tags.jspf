@@ -1,0 +1,10 @@
+<%-- 公共指令与字典：声明 UTF-8 编码、引入 JSTL 标签库、定义上下文路径与中文状态映射 --%>
+<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="context" value="${pageContext.request.contextPath}"/>
+<c:set var="conditions" value="${{'NEW':'全新', 'LIKE_NEW':'几乎全新', 'GOOD':'良好', 'FAIR':'有使用痕迹'}}"/>
+<c:set var="itemStatuses" value="${{'PENDING':'待审核', 'ON_SALE':'在售', 'REJECTED':'审核退回', 'OFF_SHELF':'已下架', 'RESERVED':'已预订', 'SOLD':'已售出'}}"/>
+<c:set var="orderStatuses" value="${{'PENDING':'待卖家接单', 'ACCEPTED':'待买家确认', 'COMPLETED':'已完成', 'CANCELLED':'已取消'}}"/>
+<c:set var="roles" value="${{'ADMIN':'管理员', 'USER':'普通用户'}}"/>

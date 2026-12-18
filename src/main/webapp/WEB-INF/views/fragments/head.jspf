@@ -1,0 +1,56 @@
+<%-- 公共页头：包含品牌标识、按角色区分的主导航栏及全局闪存/错误反馈条 --%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f3">
+    <title><c:out value="${pageTitle}"/> | 环校集</title>
+    <link rel="stylesheet" href="${context}/assets/market.css">
+    <script defer src="${context}/assets/market.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="${context}/market" aria-label="环校集首页">
+            <span class="brand-mark" aria-hidden="true"><b></b><b></b><b></b></span>
+            <span class="brand-copy"><strong>环校集</strong><small>校园二手交易平台</small></span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="${context}/market"<c:if test="${navPage == 'market'}"> aria-current="page"</c:if>>逛集市</a>
+            <c:if test="${currentUser.role == 'USER'}">
+                <a href="${context}/orders"<c:if test="${navPage == 'orders'}"> aria-current="page"</c:if>>我的订单</a>
+                <a href="${context}/me"<c:if test="${navPage == 'me'}"> aria-current="page"</c:if>>个人中心</a>
+            </c:if>
+            <c:if test="${currentUser.role == 'ADMIN'}">
+                <a href="${context}/admin"<c:if test="${navPage == 'admin'}"> aria-current="page"</c:if>>管理后台</a>
+            </c:if>
+        </nav>
+        <div class="header-actions">
+            <c:choose>
+                <c:when test="${empty currentUser}">
+                    <a class="quiet-link" href="${context}/login">登录</a>
+                    <a class="button button-primary head-publish" href="${context}/register">注册</a>
+                </c:when>
+                <c:otherwise>
+                    <span class="account-name"><c:out value="${currentUser.nickname}"/></span>
+                    <form method="post" action="${context}/logout">
+                        <%@ include file="csrf.jspf" %>
+                        <button class="text-button" type="submit">退出</button>
+                    </form>
+                    <c:if test="${currentUser.role == 'USER'}">
+                        <a class="button button-primary head-publish" href="${context}/publish"><span class="plus" aria-hidden="true">+</span> 发布闲置</a>
+                    </c:if>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</header>
+<main class="wrap main-content" id="main-content" tabindex="-1">
+    <c:if test="${not empty notice}">
+        <p class="feedback feedback-ok" role="status"><c:out value="${notice}"/></p>
+    </c:if>
+    <c:if test="${not empty error and empty errorStatus}">
+        <p class="feedback feedback-error" role="alert"><c:out value="${error}"/></p>
+    </c:if>
